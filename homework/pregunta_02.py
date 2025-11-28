@@ -15,3 +15,15 @@ def pregunta_02():
     [('A', 8), ('B', 7), ('C', 5), ('D', 6), ('E', 14)]
 
     """
+    #Leer el archivo y contar las ocurrencias de cada letra en la primera columna
+    conteo = {}
+    with open("files/input/data.csv", "r") as file:
+        for line in file:
+            letra = line[0]
+            if letra in conteo:
+                conteo[letra] += 1
+            else:
+                conteo[letra] = 1
+    #Convertir el diccionario en una lista de tuplas y ordenarla alfabéticamente
+    resultado = sorted(conteo.items())
+    return resultado

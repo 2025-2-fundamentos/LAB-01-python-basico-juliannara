@@ -26,3 +26,22 @@ def pregunta_06():
      ('jjj', 5, 17)]
 
     """
+    resultados = {}
+    with open("files/input/data.csv", "r") as archivo:
+        for linea in archivo:
+            columnas = linea.strip().split("\t")
+            diccionario_str = columnas[4]
+            pares = diccionario_str.split(",")
+            for par in pares:
+                clave, valor_str = par.split(":")
+                valor = int(valor_str)
+                if clave not in resultados:
+                    resultados[clave] = [valor, valor]  #min, max
+                else:
+                    if valor < resultados[clave][0]:
+                        resultados[clave][0] = valor
+                    if valor > resultados[clave][1]:
+                        resultados[clave][1] = valor
+
+    lista_resultados = [(clave, min_max[0], min_max[1]) for clave, min_max in sorted(resultados.items())]
+    return lista_resultados

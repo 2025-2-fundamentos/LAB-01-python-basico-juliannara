@@ -15,3 +15,17 @@ def pregunta_03():
     [('A', 53), ('B', 36), ('C', 27), ('D', 31), ('E', 67)]
 
     """
+    resultados = {}
+    with open("files/input/data.csv", "r") as archivo:
+        for linea in archivo:
+            columnas = linea.strip().split("\t")
+            letra = columnas[0]
+            valor = int(columnas[1])
+            if letra in resultados:
+                resultados[letra] += valor
+            else:
+                resultados[letra] = valor
+
+    lista_resultados = [(letra, suma) for letra, suma in resultados.items()]
+    lista_resultados.sort(key=lambda x: x[0])
+    return lista_resultados
